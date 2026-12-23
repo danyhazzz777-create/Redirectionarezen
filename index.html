@@ -36,15 +36,18 @@ h1{font-family:"Outfit","Plus Jakarta Sans",sans-serif;margin-top:20px;font-size
 .subtitle{margin-top:12px;font-size:14px;line-height:1.6;color:#a1a1aa;font-weight:400}
 @media (min-width:640px){.subtitle{font-size:16px}}
 .divider{margin:24px auto;height:1px;width:66%;background:linear-gradient(to right,transparent,rgba(255,255,255,.1),transparent)}
-.cta{position:relative;display:flex;width:100%;align-items:center;justify-content:center;gap:10px;padding:16px 24px;border-radius:16px;background:linear-gradient(to right,#059669,#10b981,#9333ea);color:#fff;font-weight:600;font-size:16px;text-decoration:none;overflow:hidden;box-shadow:0 12px 30px -5px rgba(16,185,129,.35),0 8px 20px -4px rgba(139,92,246,.3);transition:box-shadow .2s,transform .15s,filter .2s}
+.cta{position:relative;display:flex;width:100%;align-items:center;justify-content:center;gap:10px;padding:16px 24px;border-radius:16px;border:none;cursor:pointer;background:linear-gradient(to right,#059669,#10b981,#9333ea);color:#fff;font-family:inherit;font-weight:600;font-size:16px;text-decoration:none;overflow:hidden;box-shadow:0 12px 30px -5px rgba(16,185,129,.35),0 8px 20px -4px rgba(139,92,246,.3);transition:box-shadow .2s,transform .15s,filter .2s}
 @media (min-width:640px){.cta{padding:18px 24px;font-size:18px}}
 .cta:hover{filter:brightness(1.1);box-shadow:0 16px 36px -4px rgba(16,185,129,.45),0 10px 24px -3px rgba(139,92,246,.4)}
 .cta:active{transform:scale(.98)}
-.cta:focus-visible{outline:2px solid #34d399;outline-offset:2px}
+.cta.loading{pointer-events:none;opacity:.9}
 .cta .sheen{position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(to right,transparent,rgba(255,255,255,.2),transparent);animation:shimmer 3.2s ease-in-out infinite;pointer-events:none}
 .cta .label{position:relative}
 .cta svg{position:relative;width:20px;height:20px;transition:transform .2s}
 .cta:hover svg{transform:translateX(4px)}
+.spinner{display:none;width:20px;height:20px;border:2.5px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+.cta.loading .spinner{display:block}
+.cta.loading .arrow{display:none}
 .trust{margin-top:20px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:#71717a}
 .trust svg{width:14px;height:14px;flex-shrink:0;color:rgba(16,185,129,.8)}
 .footer{position:relative;z-index:10;margin-top:16px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:#71717a;text-align:center;animation:fadeIn .4s ease-out .25s both}
@@ -54,7 +57,7 @@ h1{font-family:"Outfit","Plus Jakarta Sans",sans-serif;margin-top:20px;font-size
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes ping{0%{transform:scale(1);opacity:.75}80%,100%{transform:scale(2.4);opacity:0}}
 @keyframes shimmer{0%{transform:translateX(-100%)}55%,100%{transform:translateX(220%)}}
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@keyframes spin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -76,11 +79,12 @@ h1{font-family:"Outfit","Plus Jakarta Sans",sans-serif;margin-top:20px;font-size
       <h1>Ești gata să revendici oferta?</h1>
       <p class="subtitle">Apasă butonul de mai jos pentru a continua către pagina oficială.</p>
       <div class="divider"></div>
-      <a class="cta" href="https://bonuszen.vercel.app/" rel="noopener noreferrer">
+      <button class="cta" id="goBtn" type="button">
         <span class="sheen"></span>
-        <span class="label">Confirmă și Continuă</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-      </a>
+        <span class="spinner"></span>
+        <span class="label" id="btnText">Confirmă și Continuă</span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
       <div class="trust">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
         <span>Conexiune securizată SSL • Redirecționare oficială</span>
@@ -93,5 +97,15 @@ h1{font-family:"Outfit","Plus Jakarta Sans",sans-serif;margin-top:20px;font-size
     <span>Pagină securizată de verificare</span>
   </div>
 </div>
+
+<script>
+document.getElementById("goBtn").addEventListener("click", function() {
+  this.classList.add("loading");
+  document.getElementById("btnText").textContent = "Se verifică conexiunea...";
+  setTimeout(function() {
+    window.location.href = "https://bonuszen.vercel.app";
+  }, 1400);
+});
+</script>
 </body>
 </html>
